@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Alcoholic.BLL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dd5a69231cb839e066ef89eeffa98cc06efb04fb")]
 [assembly: System.Reflection.AssemblyProductAttribute("Alcoholic.BLL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Alcoholic.BLL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="Alcoholic.BLL/Alcoholic.BLL.csproj" Id="abe4bb1c-75f2-4752-832d-d0fd7f12ba42" />
+  <Project Path="Alcoholic.Bootstrapper/Alcoholic.Bootstrapper.csproj" Id="8d5dd274-bbe4-4bcd-93f3-fd37096aa88a" />
+  <Project Path="Alcoholic.Console/Alcoholic.Console.csproj" Id="c0fe81ba-ccb9-49f1-9dec-ee2914cf66d5" />
+  <Project Path="Alcoholic.DAL/Alcoholic.DAL.csproj" Id="4eb8765a-2a4a-4b45-92be-c524f6221887" />
+  <Project Path="Alcoholic.Model/Alcoholic.Model.csproj" Id="943924bb-a67a-4deb-a7cd-cb49ee295198" />
+  <Project Path="Alcoholic.Presenter/Alcoholic.Presenter.csproj" Id="84be954d-2738-46b0-9233-543575e346a6" />
+  <Project Path="Alcoholic.Shared/Alcoholic.Shared.csproj" Id="b63ee535-094b-4889-a61f-b9e5ee5b92df" />
+  <Project Path="Alcoholic.UI/Alcoholic.UI.csproj" Id="91739e52-12d6-4e5b-b2c0-448e060e3bb1" />
+</Solution>
