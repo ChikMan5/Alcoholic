@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "IAqGC7VuvL0=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\ДенЧик\\source\\repos\\AlcoholicAppDB\\Alcoholic.BLL\\Alcoholic.BLL.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ДенЧик\\.nuget\\packages\\ninject\\3.3.6\\ninject.3.3.6.nupkg.sha512"
+  ],
+  "logs": []
+}
