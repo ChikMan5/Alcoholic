@@ -485,3 +485,9 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+packages/
