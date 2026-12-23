@@ -1,28 +1,38 @@
-﻿using Ninject;
-using Alcoholic.BLL;
+﻿using Alcoholic.BLL;
 using Alcoholic.Presenter;
 using Alcoholic.Shared;
+using Alcoholic.UI;
+using Ninject;
+using System;
+using System.Windows.Forms;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Alcoholic.Bootstrapper
 {
     /// <summary>
     /// Точка сборки (Composition Root).
-    /// Создает IoC-контейнер Ninject, связывает Presenter, View и бизнес-логику.
+    /// Создаёт IoC-контейнер Ninject, View, Presenter и бизнес-логику.
     /// </summary>
     public static class AppBootstrapper
     {
         /// <summary>
-        /// Запускает приложение: создает Presenter и подписывает его на View.
+        /// Запускает приложение: создаёт View, Logic, Presenter и запускает WinForms.
         /// </summary>
-        /// <param name="view">Экземпляр представления (форма).</param>
-        public static void Start(IView view)
+        [STAThread]
+        public static void Run()
         {
+            System.Windows.Forms.Application.EnableVisualStyles();
+            System.Windows.Forms.Application.SetCompatibleTextRenderingDefault(false);
+
             IKernel kernel = new StandardKernel(new SimpleConfigModule());
             ILogic logic = kernel.Get<ILogic>();
 
             
+            IView view = new Form1();
             var presenter = new MainPresenter(view, logic);
-            _ = presenter; 
+
+            
+            System.Windows.Forms.Application.Run((Form)view);
         }
     }
 }

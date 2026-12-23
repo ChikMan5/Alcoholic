@@ -5,7 +5,7 @@
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{8D5DD274-BBE4-4BCD-93F3-FD37096AA88A}</ProjectGuid>
-    <OutputType>Library</OutputType>
+    <OutputType>WinExe</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Alcoholic.Bootstrapper</RootNamespace>
     <AssemblyName>Alcoholic.Bootstrapper</AssemblyName>
@@ -30,6 +30,9 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="Ninject, Version=3.3.6.0, Culture=neutral, PublicKeyToken=c7192dc5380945e7, processorArchitecture=MSIL">
       <HintPath>..\packages\Ninject.3.3.6\lib\net45\Ninject.dll</HintPath>
@@ -39,6 +42,7 @@
       <HintPath>..\..\..\..\..\..\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\System.Configuration.dll</HintPath>
     </Reference>
     <Reference Include="System.Core" />
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -48,6 +52,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AppBootstrapper.cs" />
+    <Compile Include="Program.cs" />
     <Compile Include="SimpleConfigModule.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -71,6 +76,10 @@
     <ProjectReference Include="..\Alcoholic.Shared\Alcoholic.Shared.csproj">
       <Project>{b63ee535-094b-4889-a61f-b9e5ee5b92df}</Project>
       <Name>Alcoholic.Shared</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Alcoholic.UI\Alcoholic.UI.csproj">
+      <Project>{91739e52-12d6-4e5b-b2c0-448e060e3bb1}</Project>
+      <Name>Alcoholic.UI</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

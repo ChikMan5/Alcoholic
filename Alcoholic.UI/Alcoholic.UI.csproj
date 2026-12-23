@@ -5,7 +5,7 @@
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{91739E52-12D6-4E5B-B2C0-448E060E3BB1}</ProjectGuid>
-    <OutputType>WinExe</OutputType>
+    <OutputType>Library</OutputType>
     <RootNamespace>Alcoholic.UI</RootNamespace>
     <AssemblyName>Alcoholic.UI</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
@@ -32,6 +32,9 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="Ninject, Version=3.3.6.0, Culture=neutral, PublicKeyToken=c7192dc5380945e7, processorArchitecture=MSIL">
       <HintPath>..\packages\Ninject.3.3.6\lib\net45\Ninject.dll</HintPath>
@@ -56,7 +59,6 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
-    <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -82,22 +84,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Alcoholic.BLL\Alcoholic.BLL.csproj">
-      <Project>{abe4bb1c-75f2-4752-832d-d0fd7f12ba42}</Project>
-      <Name>Alcoholic.BLL</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Alcoholic.Bootstrapper\Alcoholic.Bootstrapper.csproj">
-      <Project>{8d5dd274-bbe4-4bcd-93f3-fd37096aa88a}</Project>
-      <Name>Alcoholic.Bootstrapper</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Alcoholic.DAL\Alcoholic.DAL.csproj">
-      <Project>{4eb8765a-2a4a-4b45-92be-c524f6221887}</Project>
-      <Name>Alcoholic.DAL</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Alcoholic.Model\Alcoholic.Model.csproj">
-      <Project>{943924bb-a67a-4deb-a7cd-cb49ee295198}</Project>
-      <Name>Alcoholic.Model</Name>
-    </ProjectReference>
     <ProjectReference Include="..\Alcoholic.Shared\Alcoholic.Shared.csproj">
       <Project>{b63ee535-094b-4889-a61f-b9e5ee5b92df}</Project>
       <Name>Alcoholic.Shared</Name>

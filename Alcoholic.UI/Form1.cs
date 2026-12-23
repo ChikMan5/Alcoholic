@@ -2,17 +2,14 @@
 using System.Collections.Generic;
 using System.Windows.Forms;
 using Alcoholic.Shared;
-using Alcoholic.Bootstrapper;
 
 namespace Alcoholic.UI
 {
     /// <summary>
-    /// Главная форма приложения (View).
-    /// Отвечает ТОЛЬКО за отображение и генерацию событий.
+    /// Главная форма (View). Только отображение и генерация событий.
     /// </summary>
     public partial class Form1 : Form, IView
     {
-        // События View, на которые подписан Presenter
         public event EventHandler LoadRequested;
         public event EventHandler<AlcoholicDto> AddRequested;
         public event EventHandler<List<int>> DeleteRequested;
@@ -23,15 +20,14 @@ namespace Alcoholic.UI
         public Form1()
         {
             InitializeComponent();
-
-            // Точка сборки: передаем себя (IView) в Bootstrapper
-            AppBootstrapper.Start(this);
-
-            // Просим Presenter загрузить данные
-            Load += (s, e) => LoadRequested?.Invoke(this, EventArgs.Empty);
+            // Никакого AppBootstrapper.Start(this) здесь нет!
+            this.Load += Form1_Load;
         }
 
-        // ===== Реализация IView =====
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            LoadRequested?.Invoke(this, EventArgs.Empty);
+        }
 
         public void SetData(List<AlcoholicDto> data)
         {
@@ -56,8 +52,6 @@ namespace Alcoholic.UI
             txtSpec.Clear();
         }
 
-        // ===== Обработчики кнопок: только генерация событий =====
-
         private void btnAdd_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtName.Text) || string.IsNullOrWhiteSpace(txtSpec.Text))
@@ -81,11 +75,7 @@ namespace Alcoholic.UI
         private void btnDelete_Click(object sender, EventArgs e)
         {
             var ids = GetSelectedIds();
-            if (ids.Count == 0)
-            {
-                ShowMessage("Выделите хотя бы одного алкаша!", "Ошибка");
-                return;
-            }
+            if (ids.Count == 0) { ShowMessage("Выделите хотя бы одного алкаша!", "Ошибка"); return; }
 
             var result = MessageBox.Show($"Удалить {ids.Count} алкаш(ей)?", "Подтверждение",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question);
@@ -97,22 +87,14 @@ namespace Alcoholic.UI
         private void btnFindJob_Click(object sender, EventArgs e)
         {
             var ids = GetSelectedIds();
-            if (ids.Count == 0)
-            {
-                ShowMessage("Выделите хотя бы одного алкаша!", "Ошибка");
-                return;
-            }
+            if (ids.Count == 0) { ShowMessage("Выделите хотя бы одного алкаша!", "Ошибка"); return; }
             WorkRequested?.Invoke(this, ids);
         }
 
         private void btnDrink_Click(object sender, EventArgs e)
         {
             var ids = GetSelectedIds();
-            if (ids.Count == 0)
-            {
-                ShowMessage("Выделите хотя бы одного алкаша!", "Ошибка");
-                return;
-            }
+            if (ids.Count == 0) { ShowMessage("Выделите хотя бы одного алкаша!", "Ошибка"); return; }
             DrinkRequested?.Invoke(this, ids);
         }
 
